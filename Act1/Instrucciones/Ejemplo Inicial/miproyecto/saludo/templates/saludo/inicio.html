@@ -1,0 +1,39 @@
+<!-- PLANTILLA (Template): en el patrón MVC esta capa es la VISTA.
+     Solo muestra los datos que le entrega la vista en el contexto.
+     No consulta la base de datos ni toma decisiones de negocio. -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Mi primer proyecto Django</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 40px auto; max-width: 640px; color: #222; }
+    .card { border: 1px solid #e6e8eb; border-radius: 10px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(0,0,0,.05); }
+    h1 { font-size: 1.5rem; margin-top: 0; }
+    code { background: #f2f3f5; padding: 2px 6px; border-radius: 4px; }
+    li { margin-bottom: 6px; }
+    .muted { color: #6b7280; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Las dobles llaves imprimen una variable del contexto -->
+    <h1>¡Hola! Bienvenidos a {{ asignatura }}</h1>
+
+    <p>Contenidos de la Semana 1:</p>
+
+    <!-- Llave-porcentaje son etiquetas de control: for, if, url, etc. -->
+    <ul>
+      {% for tema in temas %}
+        <li>{{ tema }}</li>
+      {% endfor %}
+    </ul>
+
+    <p class="muted">
+      Prueba una ruta con parámetro:
+      <a href="{% url 'saludar' nombre='ana' %}">/saludo/ana/</a>
+      — cambia <code>ana</code> por tu nombre en la barra de direcciones.
+    </p>
+  </div>
+</body>
+</html>

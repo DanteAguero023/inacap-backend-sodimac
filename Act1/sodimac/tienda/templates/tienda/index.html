@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sodimac - Todo para tu proyecto</title>
+  <link rel="stylesheet" href="{% static 'tienda/css/styles.css' %}">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-content">
+      <span>Encuentra tu tienda más cercana</span>
+      <div class="topbar-links">
+        <a href="#">Ayuda</a>
+        <a href="#">Trabaja con nosotros</a>
+        <a href="#">Empresas</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-content">
+      <a href="#" class="logo">Sodimac</a>
+
+      <form class="searchbar">
+        <input type="text" placeholder="¿Qué estás buscando hoy?">
+        <button type="submit">Buscar</button>
+      </form>
+
+      <div class="header-icons">
+        <a href="#" class="icon-link"><span>Mi cuenta</span></a>
+        <a href="#" class="icon-link" id="cart-link">
+          <span>Carro</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="categories">
+    <div class="container categories-content">
+      <button class="menu-toggle" id="menu-toggle">Categorías</button>
+      <ul class="categories-list" id="categories-list">
+        <li><a href="#">Herramientas</a></li>
+        <li><a href="#">Construcción</a></li>
+        <li><a href="#">Ferretería</a></li>
+        <li><a href="#">Pinturas</a></li>
+        <li><a href="#">Jardín</a></li>
+        <li><a href="#">Electricidad</a></li>
+        <li><a href="#">Baño</a></li>
+        <li><a href="#">Decoración</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-slide active">
+      <h1>Todo para tu proyecto en un solo lugar</h1>
+      <p>Herramientas, materiales y asesoría experta para construir, arreglar y decorar.</p>
+    </div>
+    <div class="hero-slide">
+      <h1>Ofertas en herramientas eléctricas</h1>
+      <p>Hasta 30% de descuento en marcas seleccionadas.</p>
+    </div>
+    <div class="hero-slide">
+      <h1>Renueva tu jardín esta temporada</h1>
+      <p>Plantas, tierra de hoja y accesorios de riego.</p>
+    </div>
+    <button class="hero-btn hero-prev" id="hero-prev">‹</button>
+    <button class="hero-btn hero-next" id="hero-next">›</button>
+  </section>
+
+  {{ promo_html|safe }}
+
+  <section class="container featured-categories">
+    <h2>Explora por categoría</h2>
+    <div class="grid grid-4">
+      <div class="category-card"><span>Herramientas</span></div>
+      <div class="category-card"><span>Construcción</span></div>
+      <div class="category-card"><span>Pinturas</span></div>
+      <div class="category-card"><span>Jardín</span></div>
+    </div>
+  </section>
+
+  <section class="container featured-products">
+    <h2>Productos destacados</h2>
+    <div class="grid grid-4" id="product-grid">
+      {% for producto in productos %}
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-name">{{ producto.nombre }}</div>
+        <div class="product-price">${{ producto.precio_formateado }}</div>
+        <button class="add-btn">Agregar al carro</button>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="container contact">
+    <h2>Contáctanos</h2>
+    <form method="post" class="contact-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="add-btn">Enviar mensaje</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <div class="container grid grid-4">
+      <div class="footer-col">
+        <h3>Sobre Sodimac</h3>
+        <ul>
+          <li><a href="#">Quiénes somos</a></li>
+          <li><a href="#">Trabaja con nosotros</a></li>
+          <li><a href="#">Sustentabilidad</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Ayuda</h3>
+        <ul>
+          <li><a href="#">Cambios y devoluciones</a></li>
+          <li><a href="#">Despacho a domicilio</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Servicios</h3>
+        <ul>
+          <li><a href="#">Instalaciones</a></li>
+          <li><a href="#">Asesoría de proyectos</a></li>
+          <li><a href="#">Tarjeta CMR</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Síguenos</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Sodimac (proyecto educativo, sin fines comerciales) — Actividad Backend Inacap</p>
+    </div>
+  </footer>
+
+  <script src="{% static 'tienda/js/main.js' %}"></script>
+</body>
+</html>
