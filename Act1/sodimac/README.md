@@ -1,19 +1,15 @@
-# Instructivo de presentación — Proyecto Sodimac (Django)
+# Sodimac — Proyecto Django (Actividad 1)
 
-Guía para presentar la Actividad 1 (Semana 1, Clase 1): réplica simplificada de la
-página de Sodimac, construida con Django siguiendo el patrón **MTV**.
+Réplica simplificada de la página de Sodimac, construida con Django siguiendo
+el patrón **MTV** (Model – Template – View). Actividad 1, Semana 1 — Backend, INACAP.
 
 ---
 
-## 1. Estructura del proyecto
-
-Ubicación: `Act1/sodimac/`
+## Estructura del proyecto
 
 ```
 sodimac/
 ├── manage.py
-├── venv/                          # entorno virtual (no se entrega/versiona)
-├── db.sqlite3                     # base de datos (se genera con migrate)
 │
 ├── sodimac/                       # configuración del PROYECTO
 │   ├── settings.py                # INSTALLED_APPS, BD, templates
@@ -33,14 +29,17 @@ sodimac/
         └── js/main.js              # carrusel, menú móvil, contador de carrito
 ```
 
+> `venv/` y `db.sqlite3` no se versionan (ver `.gitignore`): se generan localmente.
+
 ---
 
-## 2. Cómo ejecutar el proyecto antes de presentar
+## Cómo ejecutarlo
 
 ```bash
-cd Act1/sodimac
+python -m venv venv
 source venv/Scripts/activate        # Windows
-python manage.py migrate            # solo la primera vez o tras cambios de modelo
+pip install django
+python manage.py migrate
 python manage.py runserver
 ```
 
@@ -51,7 +50,7 @@ Panel de administración: **http://127.0.0.1:8000/admin/**
 
 ---
 
-## 3. Qué mostrar durante la presentación
+## Qué mostrar durante la presentación
 
 1. **El sitio funcionando**: recorrer la página (header, categorías, banner,
    productos, formulario de contacto, footer).
@@ -86,12 +85,10 @@ Panel de administración: **http://127.0.0.1:8000/admin/**
 
 ---
 
-## 4. Checklist antes de entregar
+## Checklist antes de entregar
 
 - [ ] `python manage.py check` no marca errores.
 - [ ] `python manage.py migrate` aplicado (no quedan migraciones pendientes).
 - [ ] El servidor levanta con `runserver` sin errores en la consola.
 - [ ] El formulario de contacto guarda correctamente (probado al menos una vez).
 - [ ] `/admin/` accesible con un superusuario creado.
-- [ ] `venv/` y `db.sqlite3` fuera del control de versiones si se sube a un
-      repositorio (agregar `.gitignore`).
